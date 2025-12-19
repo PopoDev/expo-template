@@ -1,0 +1,218 @@
+# Expo Template Documentation
+
+This is an Expo React Native template built with React Native Reusables (shadcn/ui for React Native). It uses NativeWind (Tailwind CSS for React Native) for styling and includes a comprehensive set of UI components and Expo/React Native packages.
+
+## UI Components
+
+All components are located in `components/ui/` and are built using `@rn-primitives` packages. They follow the React Native Reusables pattern and support both web and native platforms.
+
+### Form Components
+
+#### Input (`components/ui/input.tsx`)
+- Text input component with styling support
+- Supports disabled state, placeholder text, and validation states
+- Cross-platform (web and native) with platform-specific styling
+- Uses NativeWind classes for styling
+
+#### Textarea (`components/ui/textarea.tsx`)
+- Multi-line text input component
+- Similar styling and behavior to Input component
+
+#### Label (`components/ui/label.tsx`)
+- Form label component for accessibility
+- Works with form inputs and other form controls
+
+#### Checkbox (`components/ui/checkbox.tsx`)
+- Checkbox input component
+- Supports checked/unchecked states
+
+#### Switch (`components/ui/switch.tsx`)
+- Toggle switch component
+- On/off state management
+
+#### Radio Group (`components/ui/radio-group.tsx`)
+- Radio button group component
+- For single selection from multiple options
+
+#### Select (`components/ui/select.tsx`)
+- Dropdown select component
+- Supports single and multiple selection
+- Includes trigger, content, item, and separator sub-components
+
+### Button Components
+
+#### Button (`components/ui/button.tsx`)
+- Primary button component with multiple variants
+- Variants: default, destructive, outline, secondary, ghost, link
+- Sizes: default, sm, lg, icon
+- Supports disabled state and platform-specific hover effects
+- Uses class-variance-authority for variant management
+
+#### Toggle (`components/ui/toggle.tsx`)
+- Toggle button component
+- Pressable button that maintains pressed state
+
+#### Toggle Group (`components/ui/toggle-group.tsx`)
+- Group of toggle buttons
+- Supports single or multiple selection modes
+
+### Layout Components
+
+#### Card (`components/ui/card.tsx`)
+- Container component for grouped content
+- Sub-components: CardHeader, CardTitle, CardDescription, CardContent, CardFooter
+- Provides structured layout for content sections
+
+#### Separator (`components/ui/separator.tsx`)
+- Visual divider component
+- Horizontal or vertical separator line
+
+#### Aspect Ratio (`components/ui/aspect-ratio.tsx`)
+- Maintains aspect ratio for content
+- Useful for images and media
+
+#### Collapsible (`components/ui/collapsible.tsx`)
+- Expandable/collapsible content container
+- Animated show/hide functionality
+
+### Navigation & Overlay Components
+
+#### Dialog (`components/ui/dialog.tsx`)
+- Modal dialog component
+- Sub-components: DialogTrigger, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose
+- Full-screen overlay with animated transitions
+- Supports portal rendering
+
+#### Alert Dialog (`components/ui/alert-dialog.tsx`)
+- Alert confirmation dialog
+- Similar to Dialog but optimized for alerts and confirmations
+- Sub-components: AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel
+
+#### Popover (`components/ui/popover.tsx`)
+- Popover overlay component
+- Positioned content that appears on trigger
+- Sub-components: PopoverTrigger, PopoverContent
+
+#### Tooltip (`components/ui/tooltip.tsx`)
+- Tooltip component for hover/press information
+- Sub-components: TooltipTrigger, TooltipContent
+
+#### Hover Card (`components/ui/hover-card.tsx`)
+- Card that appears on hover/press
+- Similar to Popover but styled as a card
+- Sub-components: HoverCardTrigger, HoverCardContent
+
+#### Dropdown Menu (`components/ui/dropdown-menu.tsx`)
+- Dropdown menu component
+- Sub-components: DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal
+
+#### Context Menu (`components/ui/context-menu.tsx`)
+- Context menu (right-click/long-press menu)
+- Similar structure to DropdownMenu
+- Sub-components: ContextMenuTrigger, ContextMenuContent, ContextMenuItem, etc.
+
+#### Menubar (`components/ui/menubar.tsx`)
+- Menu bar component for navigation
+- Horizontal menu with dropdowns
+- Sub-components: MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, etc.
+
+#### Tabs (`components/ui/tabs.tsx`)
+- Tab navigation component
+- Sub-components: TabsList, TabsTrigger, TabsContent
+- Supports multiple tab panels
+
+### Display Components
+
+#### Text (`components/ui/text.tsx`)
+- Text component with styling support
+- Replaces React Native's Text with enhanced styling
+- Supports NativeWind classes
+
+#### Badge (`components/ui/badge.tsx`)
+- Badge/label component for status indicators
+- Variants: default, secondary, destructive, outline
+- Small visual indicator component
+
+#### Avatar (`components/ui/avatar.tsx`)
+- Avatar/image component for user profiles
+- Supports fallback text/images
+- Circular image display
+
+#### Alert (`components/ui/alert.tsx`)
+- Alert/notification component
+- Variants: default, destructive
+- Sub-components: AlertTitle, AlertDescription
+- For displaying important messages
+
+#### Progress (`components/ui/progress.tsx`)
+- Progress bar component
+- Animated progress indicator
+- Supports percentage-based progress
+
+#### Skeleton (`components/ui/skeleton.tsx`)
+- Loading skeleton component
+- Placeholder content while loading
+- Animated shimmer effect
+
+#### Icon (`components/ui/icon.tsx`)
+- Icon wrapper component for Lucide icons
+- Supports all Lucide React Native icons
+- Uses cssInterop for NativeWind className support
+- Example: `<Icon as={ArrowRight} className="text-red-500" size={16} />`
+
+#### Accordion (`components/ui/accordion.tsx`)
+- Accordion/collapsible list component
+- Sub-components: AccordionItem, AccordionTrigger, AccordionContent
+- Expandable sections with smooth animations
+
+### Utility Components
+
+#### Native Only Animated View (`components/ui/native-only-animated-view.tsx`)
+- Wrapper for react-native-reanimated Animated.View
+- Only renders on native platforms (not web)
+- Used internally by other components for native-only animations
+
+## Icons
+
+### lucide-react-native (`^0.545.0`)
+- Icon library for React Native
+- Comprehensive set of icons
+- Used with Icon component wrapper
+- Example icons: ArrowRight, X, Check, etc.
+
+## Component Usage Pattern
+
+All UI components follow this pattern:
+1. Import from `@/components/ui/[component-name]`
+2. Use NativeWind classes via `className` prop
+3. Support both web and native platforms
+4. Use `cn()` utility for conditional classes
+5. Built on `@rn-primitives` for cross-platform compatibility
+
+Example:
+```tsx
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+
+<Card>
+  <CardHeader>
+    <CardTitle>Title</CardTitle>
+  </CardHeader>
+  <CardContent>
+    <Input placeholder="Enter text" />
+    <Button variant="default">Submit</Button>
+  </CardContent>
+</Card>
+```
+
+## File Structure
+
+- `components/ui/` - All UI components
+- `lib/utils.ts` - Utility functions (cn helper)
+- `lib/theme.ts` - Theme configuration
+- `app/` - Expo Router pages and layouts
+- `global.css` - Global styles and Tailwind directives
+- `tailwind.config.js` - Tailwind configuration
+- `components.json` - Component configuration for shadcn/ui
+
